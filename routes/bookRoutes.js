@@ -1,6 +1,7 @@
 // Tasks 2, 3 and 4: write your code here
 const express = require('express');
 const books = require('../data/books.js');
+const validateBook = require('../middleware/validateBook');
 const router = express.Router();
 
 router.get('/', (req, res) => {
@@ -31,7 +32,7 @@ router.get('/:id', (req, res) => {
     res.json(book);
 });
 
-router.post('/', (req, res) => {
+router.post('/',validateBook, (req, res) => {
    const { title, author, year } = req.body;
 
     const newBook = {
@@ -48,7 +49,7 @@ router.post('/', (req, res) => {
     res.status(201).json(newBook);
 });
 
-router.put('/:id', (req, res) => {
+router.put('/:id',validateBook, (req, res) => {
     const id = Number(req.params.id);
 
     const book = books.find(book => book.id === id);
