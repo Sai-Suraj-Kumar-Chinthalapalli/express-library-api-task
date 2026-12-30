@@ -1,9 +1,13 @@
 // Tasks 1, 3, 4, 5 and 6: write your code here
 
 const express = require('express');
+const bookRoutes = require('./routes/bookRoutes');
 
 const app = express();
 const PORT = 3000;
+
+app.use('/books', bookRoutes);
+
 
 app.get('/', (req, res) => {
     res.send('Welcome to the Book Server');
